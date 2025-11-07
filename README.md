@@ -2,29 +2,31 @@
 
 <div align="center">
 
-🎨 **星空主题样式库** 🎨
+🎨 **Galaxy Theme Style Library** 🎨
 
 [![npm version](https://img.shields.io/npm/v/@vjsplus-j/galaxy-styles.svg)](https://www.npmjs.com/package/@vjsplus-j/galaxy-styles)
 [![license](https://img.shields.io/npm/l/@vjsplus-j/galaxy-styles.svg)](https://github.com/vjsplus-j/galaxy-styles/blob/main/LICENSE)
 
-完整的设计系统 - 包含设计令牌、混入、主题等
+A complete design system - including design tokens, mixins, themes, and more
+
+[中文文档](./README.zh-CN.md)
 
 </div>
 
 ---
 
-## ✨ 特性
+## ✨ Features
 
-- 🎨 **完整设计令牌** - 颜色、字体、间距、圆角、阴影、动画
-- 🪄 **强大混入系统** - 玻璃态、渐变、响应式、工具函数
-- 🌌 **星空主题** - 深色主题，基于星空美学
-- 📦 **按需导入** - 支持SCSS模块化导入
-- 🎭 **TypeScript友好** - 提供CSS变量支持
-- 💪 **零依赖** - 仅需要sass编译器
+- 🎨 **Complete Design Tokens** - Colors, typography, spacing, radius, shadows, animations
+- 🪄 **Powerful Mixin System** - Glass morphism, gradients, responsive, utility functions
+- 🌌 **Galaxy Theme** - Dark theme based on galaxy aesthetics
+- 📦 **On-demand Import** - Support for SCSS modular imports
+- 🎭 **TypeScript Friendly** - CSS variable support
+- 💪 **Zero Dependencies** - Only requires sass compiler
 
 ---
 
-## 📦 安装
+## 📦 Installation
 
 ```bash
 # npm
@@ -37,29 +39,29 @@ yarn add @vjsplus-j/galaxy-styles
 pnpm add @vjsplus-j/galaxy-styles
 ```
 
-**安装sass（如果还没有）：**
+**Install sass (if not already installed):**
 ```bash
 npm install -D sass
 ```
 
 ---
 
-## 🚀 快速开始
+## 🚀 Quick Start
 
-### 方式 1: 导入编译后的CSS
+### Method 1: Import Compiled CSS
 
 ```js
 // main.ts
 import '@vjsplus-j/galaxy-styles'
 ```
 
-### 方式 2: 在SCSS中使用
+### Method 2: Use in SCSS
 
 ```scss
-// 导入完整样式系统
+// Import complete style system
 @use '@vjsplus-j/galaxy-styles/styles' as *;
 
-// 或按需导入
+// Or import on demand
 @use '@vjsplus-j/galaxy-styles/tokens/colors' as *;
 @use '@vjsplus-j/galaxy-styles/mixins/glass' as *;
 
@@ -71,34 +73,34 @@ import '@vjsplus-j/galaxy-styles'
 
 ---
 
-## 🎨 设计令牌（Design Tokens）
+## 🎨 Design Tokens
 
-### 颜色系统
+### Color System
 
 ```scss
 @use '@vjsplus-j/galaxy-styles/tokens/colors' as *;
 
-// 品牌色
-$color-primary: #42a5f5;        // 银河蓝
-$color-secondary: #4dd0e1;      // 青色
-$color-accent: #5c6bc0;         // 靛蓝
+// Brand colors
+$color-primary: #42a5f5;        // Galaxy blue
+$color-secondary: #4dd0e1;      // Cyan
+$color-accent: #5c6bc0;         // Indigo
 
-// 功能色
+// Functional colors
 $color-success: #66bb6a;
 $color-warning: #ffa726;
 $color-danger: #ef5350;
 $color-info: #78909c;
 
-// 文本颜色（深色主题）
+// Text colors (dark theme)
 $text-primary: #ffffff;
 $text-secondary: rgba(255, 255, 255, 0.65);
 
-// 渐变
+// Gradients
 $gradient-primary: linear-gradient(135deg, #42a5f5 0%, #4dd0e1 100%);
 $gradient-rainbow: linear-gradient(...);
 ```
 
-### 间距系统
+### Spacing System
 
 ```scss
 @use '@vjsplus-j/galaxy-styles/tokens/spacing' as *;
@@ -110,55 +112,55 @@ $spacing-lg: 24px;
 $spacing-xl: 28px;
 ```
 
-### 其他令牌
+### Other Tokens
 
-- **typography** - 字体系统
-- **radius** - 圆角系统
-- **shadows** - 阴影和发光效果
-- **animations** - 动画时长和关键帧
+- **typography** - Font system
+- **radius** - Border radius system
+- **shadows** - Shadow and glow effects
+- **animations** - Animation durations and keyframes
 
 ---
 
-## 🪄 混入（Mixins）
+## 🪄 Mixins
 
-### 玻璃态效果
+### Glass Morphism
 
 ```scss
 @use '@vjsplus-j/galaxy-styles/mixins/glass' as *;
 
 .my-card {
-  @include glass-card;      // 玻璃态卡片
+  @include glass-card;      // Glass card
 }
 
 .my-button {
-  @include glass-button;    // 玻璃态按钮
+  @include glass-button;    // Glass button
 }
 
 .my-navbar {
-  @include glass-navbar;    // 玻璃态导航栏
+  @include glass-navbar;    // Glass navbar
 }
 ```
 
-### 渐变效果
+### Gradient Effects
 
 ```scss
 @use '@vjsplus-j/galaxy-styles/mixins/gradient' as *;
 
 .title {
-  @include gradient-text-primary;    // 渐变文字
+  @include gradient-text-primary;    // Gradient text
 }
 
 .background {
-  @include nebula-gradient;          // 星云渐变
-  @include grid-pattern;             // 网格图案
+  @include nebula-gradient;          // Nebula gradient
+  @include grid-pattern;             // Grid pattern
 }
 
 .border {
-  @include gradient-border(2px);    // 渐变边框
+  @include gradient-border(2px);    // Gradient border
 }
 ```
 
-### 响应式
+### Responsive
 
 ```scss
 @use '@vjsplus-j/galaxy-styles/mixins/responsive' as *;
@@ -180,33 +182,33 @@ $spacing-xl: 28px;
 }
 ```
 
-### 工具混入
+### Utility Mixins
 
 ```scss
 @use '@vjsplus-j/galaxy-styles/mixins/utils' as *;
 
 .container {
-  @include flex-center;              // Flexbox居中
-  @include custom-scrollbar;         // 自定义滚动条
+  @include flex-center;              // Flexbox center
+  @include custom-scrollbar;         // Custom scrollbar
 }
 
 .text {
-  @include text-ellipsis;            // 单行省略
-  @include text-ellipsis-multi(2);   // 多行省略
+  @include text-ellipsis;            // Single line ellipsis
+  @include text-ellipsis-multi(2);   // Multi-line ellipsis
 }
 
 .button {
-  @include hover-lift;               // 悬停上升效果
+  @include hover-lift;               // Hover lift effect
 }
 ```
 
 ---
 
-## 🌈 主题系统
+## 🌈 Theme System
 
-### 使用CSS变量
+### Using CSS Variables
 
-样式库自动注入CSS变量到`:root`：
+The style library automatically injects CSS variables into `:root`:
 
 ```css
 .my-component {
@@ -216,64 +218,64 @@ $spacing-xl: 28px;
 }
 ```
 
-### 可用的主题类
+### Available Theme Classes
 
 ```html
-<div class="glass-card">玻璃态卡片</div>
-<button class="glass-button">玻璃态按钮</button>
-<h1 class="gradient-text">渐变文字</h1>
-<button class="gradient-button">渐变按钮</button>
+<div class="glass-card">Glass card</div>
+<button class="glass-button">Glass button</button>
+<h1 class="gradient-text">Gradient text</h1>
+<button class="gradient-button">Gradient button</button>
 ```
 
 ---
 
-## 📖 完整模块列表
+## 📖 Complete Module List
 
-### 设计令牌（Tokens）
+### Design Tokens
 
-| 模块 | 路径 | 说明 |
-|------|------|------|
-| 颜色 | `tokens/colors` | 品牌色、功能色、渐变 |
-| 字体 | `tokens/typography` | 字体族、大小、粗细 |
-| 间距 | `tokens/spacing` | 20+ 间距规格 |
-| 圆角 | `tokens/radius` | 圆角尺寸 |
-| 阴影 | `tokens/shadows` | 阴影和发光效果 |
-| 动画 | `tokens/animations` | 时长、缓动、关键帧 |
+| Module | Path | Description |
+|--------|------|-------------|
+| Colors | `tokens/colors` | Brand colors, functional colors, gradients |
+| Typography | `tokens/typography` | Font families, sizes, weights |
+| Spacing | `tokens/spacing` | 20+ spacing scales |
+| Radius | `tokens/radius` | Border radius sizes |
+| Shadows | `tokens/shadows` | Shadows and glow effects |
+| Animations | `tokens/animations` | Durations, easings, keyframes |
 
-### 混入（Mixins）
+### Mixins
 
-| 模块 | 路径 | 说明 |
-|------|------|------|
-| 玻璃态 | `mixins/glass` | 玻璃态效果 |
-| 渐变 | `mixins/gradient` | 渐变效果 |
-| 响应式 | `mixins/responsive` | 断点和媒体查询 |
-| 工具 | `mixins/utils` | 布局、文本等工具 |
+| Module | Path | Description |
+|--------|------|-------------|
+| Glass | `mixins/glass` | Glass morphism effects |
+| Gradient | `mixins/gradient` | Gradient effects |
+| Responsive | `mixins/responsive` | Breakpoints and media queries |
+| Utils | `mixins/utils` | Layout, text utilities |
 
-### 核心样式（Core）
+### Core Styles
 
-| 模块 | 路径 | 说明 |
-|------|------|------|
-| Reset | `core/reset` | CSS重置 |
-| Base | `core/base` | 基础元素样式 |
+| Module | Path | Description |
+|--------|------|-------------|
+| Reset | `core/reset` | CSS reset |
+| Base | `core/base` | Base element styles |
 
-### 主题（Themes）
+### Themes
 
-| 模块 | 路径 | 说明 |
-|------|------|------|
-| 星空深色 | `themes/galaxy-dark` | 默认主题 |
+| Module | Path | Description |
+|--------|------|-------------|
+| Galaxy Dark | `themes/galaxy-dark` | Default theme |
 
 ---
 
-## 🎯 使用示例
+## 🎯 Usage Example
 
-### Vue 组件
+### Vue Component
 
 ```vue
 <template>
   <div class="hero-section">
-    <h1 class="title">星空主题</h1>
-    <p class="description">美丽的设计系统</p>
-    <button class="cta-button">开始使用</button>
+    <h1 class="title">Galaxy Theme</h1>
+    <p class="description">Beautiful design system</p>
+    <button class="cta-button">Get Started</button>
   </div>
 </template>
 
@@ -325,19 +327,19 @@ $spacing-xl: 28px;
 
 ---
 
-## 📚 相关项目
+## 📚 Related Projects
 
-- [@vjsplus-j/vue-starfall](https://github.com/vjsplus-j/vue-starfall) - 星空主题组件库
-
----
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request！
+- [@vjsplus-j/vue-starfall](https://github.com/vjsplus-j/vue-starfall) - Galaxy theme component library
 
 ---
 
-## 📄 开源协议
+## 🤝 Contributing
+
+Issues and Pull Requests are welcome!
+
+---
+
+## 📄 License
 
 [MIT](LICENSE)
 

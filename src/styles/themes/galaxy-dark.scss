@@ -1,0 +1,101 @@
+/**
+ * 星空深色主题
+ * 默认主题，从主题SDK提取
+ */
+
+@use '../tokens/colors' as *;
+@use '../tokens/spacing' as *;
+@use '../mixins/glass' as *;
+@use '../mixins/gradient' as *;
+
+// ========== 主题CSS变量 ==========
+:root {
+  // 品牌色
+  --color-primary: #{$color-primary};
+  --color-primary-light: #{$color-primary-light};
+  --color-primary-dark: #{$color-primary-dark};
+  --color-secondary: #{$color-secondary};
+  --color-accent: #{$color-accent};
+
+  // 功能色
+  --color-success: #{$color-success};
+  --color-warning: #{$color-warning};
+  --color-danger: #{$color-danger};
+  --color-info: #{$color-info};
+
+  // 文本颜色
+  --text-primary: #{$text-primary};
+  --text-regular: #{$text-regular};
+  --text-secondary: #{$text-secondary};
+  --text-tertiary: #{$text-tertiary};
+  --text-placeholder: #{$text-placeholder};
+  --text-muted: #{$text-muted};
+  --text-disabled: #{$text-disabled};
+
+  // 边框颜色
+  --border-base: #{$border-base};
+  --border-light: #{$border-light};
+  --border-lighter: #{$border-lighter};
+  --border-lightest: #{$border-lightest};
+
+  // 背景颜色
+  --bg-base: #{$bg-base};
+  --bg-elevated: #{$bg-elevated};
+  --bg-overlay: #{$bg-overlay};
+  --bg-subtle: #{$bg-subtle};
+  --bg-dark: #{$bg-dark};
+
+  // 间距
+  --spacing-xs: #{$spacing-xs};
+  --spacing-sm: #{$spacing-sm};
+  --spacing-md: #{$spacing-md};
+  --spacing-lg: #{$spacing-lg};
+  --spacing-xl: #{$spacing-xl};
+}
+
+// ========== 主题类 ==========
+.theme-galaxy-dark {
+  color-scheme: dark;
+  background: $bg-base;
+  color: $text-primary;
+}
+
+// ========== 组件主题 ==========
+// 玻璃态卡片
+.glass-card {
+  @include glass-card;
+}
+
+// 玻璃态按钮
+.glass-button {
+  @include glass-button;
+}
+
+// 渐变文字
+.gradient-text {
+  @include gradient-text-primary;
+}
+
+.gradient-text-rainbow {
+  @include gradient-text-rainbow;
+}
+
+// 渐变按钮
+.gradient-button {
+  @include gradient-primary;
+  border: none;
+  color: white;
+  padding: $spacing-sm $spacing-md;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba($color-primary, 0.4);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,177 @@
+/**
+ * 响应式设计混入
+ */
+
+// ========== 断点定义 ==========
+$breakpoint-xs: 480px;
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-2xl: 1536px;
+
+// ========== 媒体查询混入 ==========
+// 最小宽度
+@mixin respond-min($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+// 最大宽度
+@mixin respond-max($breakpoint) {
+  @media (max-width: ($breakpoint - 1px)) {
+    @content;
+  }
+}
+
+// 范围宽度
+@mixin respond-between($min, $max) {
+  @media (min-width: $min) and (max-width: ($max - 1px)) {
+    @content;
+  }
+}
+
+// ========== 语义化响应式混入 ==========
+// 超小屏幕及以上 (≥480px)
+@mixin xs-up {
+  @include respond-min($breakpoint-xs) {
+    @content;
+  }
+}
+
+// 小屏幕及以上 (≥640px)
+@mixin sm-up {
+  @include respond-min($breakpoint-sm) {
+    @content;
+  }
+}
+
+// 中等屏幕及以上 (≥768px)
+@mixin md-up {
+  @include respond-min($breakpoint-md) {
+    @content;
+  }
+}
+
+// 大屏幕及以上 (≥1024px)
+@mixin lg-up {
+  @include respond-min($breakpoint-lg) {
+    @content;
+  }
+}
+
+// 超大屏幕及以上 (≥1280px)
+@mixin xl-up {
+  @include respond-min($breakpoint-xl) {
+    @content;
+  }
+}
+
+// 2K屏幕及以上 (≥1536px)
+@mixin xxl-up {
+  @include respond-min($breakpoint-2xl) {
+    @content;
+  }
+}
+
+// ========== 仅在特定尺寸 ==========
+// 仅超小屏幕 (<480px)
+@mixin xs-only {
+  @include respond-max($breakpoint-xs) {
+    @content;
+  }
+}
+
+// 仅小屏幕 (480px - 639px)
+@mixin sm-only {
+  @include respond-between($breakpoint-xs, $breakpoint-sm) {
+    @content;
+  }
+}
+
+// 仅中等屏幕 (640px - 767px)
+@mixin md-only {
+  @include respond-between($breakpoint-sm, $breakpoint-md) {
+    @content;
+  }
+}
+
+// 仅大屏幕 (768px - 1023px)
+@mixin lg-only {
+  @include respond-between($breakpoint-md, $breakpoint-lg) {
+    @content;
+  }
+}
+
+// 仅超大屏幕 (1024px - 1279px)
+@mixin xl-only {
+  @include respond-between($breakpoint-lg, $breakpoint-xl) {
+    @content;
+  }
+}
+
+// ========== 移动设备 ==========
+// 移动设备（小于768px）
+@mixin mobile {
+  @include respond-max($breakpoint-md) {
+    @content;
+  }
+}
+
+// 平板设备（768px - 1023px）
+@mixin tablet {
+  @include respond-between($breakpoint-md, $breakpoint-lg) {
+    @content;
+  }
+}
+
+// 桌面设备（≥1024px）
+@mixin desktop {
+  @include respond-min($breakpoint-lg) {
+    @content;
+  }
+}
+
+// ========== 特殊媒体查询 ==========
+// 触摸设备
+@mixin touch {
+  @media (hover: none) and (pointer: coarse) {
+    @content;
+  }
+}
+
+// 非触摸设备（可悬停）
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+// 高分辨率屏幕（Retina）
+@mixin retina {
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    @content;
+  }
+}
+
+// 暗色模式
+@mixin dark-mode {
+  @media (prefers-color-scheme: dark) {
+    @content;
+  }
+}
+
+// 亮色模式
+@mixin light-mode {
+  @media (prefers-color-scheme: light) {
+    @content;
+  }
+}
+
+// 减少动画（用户偏好）
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

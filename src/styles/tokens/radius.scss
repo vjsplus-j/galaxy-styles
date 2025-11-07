@@ -1,0 +1,24 @@
+/**
+ * 圆角设计令牌
+ */
+
+// ========== 基础圆角 ==========
+$radius-none: 0;
+$radius-xs: 2px;
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$radius-xl: 16px;
+$radius-2xl: 20px;
+$radius-3xl: 24px;
+$radius-full: 9999px;
+$radius-round: 50%;
+
+// ========== 组件圆角 ==========
+$radius-button: $radius-md;
+$radius-input: $radius-md;
+$radius-card: $radius-lg;
+$radius-dialog: $radius-xl;
+$radius-tag: $radius-sm;
+$radius-badge: $radius-full;
+$radius-avatar: $radius-round;

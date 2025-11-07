@@ -1,0 +1,62 @@
+/**
+ * 阴影设计令牌
+ * 基于星空主题的阴影系统
+ */
+
+@use './colors' as *;
+
+// ========== 基础阴影 ==========
+$shadow-none: none;
+$shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.15);
+$shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.2), 0 1px 2px -1px rgba(0, 0, 0, 0.15);
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.25), 0 2px 4px -2px rgba(0, 0, 0, 0.15);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.15);
+$shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.35), 0 8px 10px -6px rgba(0, 0, 0, 0.15);
+$shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+
+// ========== 特殊阴影 ==========
+// 玻璃态阴影
+$shadow-glass: 0 8px 40px rgba(0, 0, 0, 0.35),
+  inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+// 卡片阴影
+$shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+$shadow-card-hover: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+// 对话框阴影
+$shadow-dialog: 0 12px 48px rgba(0, 0, 0, 0.45);
+$shadow-modal: 0 20px 60px rgba(0, 0, 0, 0.5);
+
+// 下拉阴影
+$shadow-dropdown: 0 4px 16px rgba(0, 0, 0, 0.3);
+$shadow-popover: 0 6px 24px rgba(0, 0, 0, 0.35);
+
+// 提升阴影（悬浮）
+$shadow-elevated-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+$shadow-elevated-md: 0 4px 12px rgba(0, 0, 0, 0.25);
+$shadow-elevated-lg: 0 8px 24px rgba(0, 0, 0, 0.3);
+
+// ========== 发光效果 ==========
+// 主色发光
+$glow-primary: 0 0 20px rgba($color-primary, 0.4),
+  0 0 40px rgba($color-primary, 0.2);
+$glow-primary-strong: 0 0 30px rgba($color-primary, 0.6),
+  0 0 60px rgba($color-primary, 0.3);
+
+// 辅助色发光
+$glow-secondary: 0 0 20px rgba($color-secondary, 0.4),
+  0 0 40px rgba($color-secondary, 0.2);
+
+// 强调色发光
+$glow-accent: 0 0 20px rgba($color-accent, 0.4),
+  0 0 40px rgba($color-accent, 0.2);
+
+// 多彩发光
+$glow-rainbow: 0 0 30px rgba($color-primary, 0.3),
+  0 0 60px rgba($color-accent, 0.2),
+  0 0 90px rgba($color-secondary, 0.1);
+
+// ========== 内阴影 ==========
+$shadow-inset-sm: inset 0 2px 4px 0 rgba(0, 0, 0, 0.15);
+$shadow-inset-md: inset 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+$shadow-inset-lg: inset 0 8px 16px 0 rgba(0, 0, 0, 0.25);

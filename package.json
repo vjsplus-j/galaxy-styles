@@ -1,0 +1,57 @@
+{
+  "name": "@vjsplus-j/galaxy-styles",
+  "version": "1.0.0",
+  "description": "🎨 星空主题样式库 - 完整的设计系统、设计令牌、混入和主题",
+  "type": "module",
+  "author": "Copyright © 2025 李飞恒. All rights reserved.",
+  "license": "MIT",
+  "keywords": [
+    "styles",
+    "scss",
+    "sass",
+    "design-tokens",
+    "design-system",
+    "galaxy",
+    "theme",
+    "mixins"
+  ],
+  "main": "./dist/index.css",
+  "style": "./dist/index.css",
+  "sass": "./src/styles/index.scss",
+  "exports": {
+    ".": {
+      "sass": "./src/styles/index.scss",
+      "style": "./dist/index.css",
+      "default": "./dist/index.css"
+    },
+    "./styles": "./dist/index.css",
+    "./styles/*": "./src/styles/*",
+    "./tokens/*": "./src/styles/tokens/*",
+    "./mixins/*": "./src/styles/mixins/*",
+    "./themes/*": "./src/styles/themes/*",
+    "./core/*": "./src/styles/core/*"
+  },
+  "files": [
+    "dist",
+    "src/styles",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "sass src/styles/index.scss dist/index.css --no-source-map",
+    "build:watch": "sass src/styles/index.scss dist/index.css --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "sass": "^1.69.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vjsplus-j/galaxy-styles.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vjsplus-j/galaxy-styles/issues"
+  },
+  "homepage": "https://github.com/vjsplus-j/galaxy-styles#readme"
+}

@@ -1,0 +1,88 @@
+/**
+ * GMD WebAdmin 样式库主入口
+ * 统一的设计系统和样式管理
+ * 
+ * @author 李飞恒
+ * @copyright Copyright © 2025 李飞恒. All rights reserved.
+ */
+
+// ========== 1. 设计令牌（Design Tokens）==========
+// 必须最先加载，供其他模块使用
+@use './tokens/colors' as *;
+@use './tokens/typography' as *;
+@use './tokens/spacing' as *;
+@use './tokens/radius' as *;
+@use './tokens/shadows' as *;
+@use './tokens/animations' as *;
+
+// ========== 2. 混入（Mixins）==========
+// 工具函数，供组件和页面使用
+@use './mixins/glass' as *;
+@use './mixins/gradient' as *;
+@use './mixins/responsive' as *;
+@use './mixins/utils' as *;
+
+// ========== 3. 核心基础样式 ==========
+// CSS Reset 和基础元素样式
+@use './core/reset';
+@use './core/base';
+
+// ========== 4. 主题系统 ==========
+// 默认使用星空深色主题
+@use './themes/galaxy-dark';
+
+// ========== 5. 组件样式（可选）==========
+// 根据需要导入
+// @use './components/buttons';
+// @use './components/cards';
+// @use './components/forms';
+
+// ========== 6. 工具类（可选）==========
+// 根据需要导入
+// @use './utilities/display';
+// @use './utilities/layout';
+// @use './utilities/text';
+// @use './utilities/spacing';
+
+// ========== 7. 向后兼容 ==========
+// 保留旧的variables.scss以保持兼容性
+@use './variables.scss' as legacy;
+
+.text-right {
+  text-align: right;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+// 过渡动画
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+// 卡片入场动画
+@keyframes card-in {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

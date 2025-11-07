@@ -1,0 +1,118 @@
+/**
+ * 渐变效果混入
+ * 从主题SDK提取的渐变样式
+ */
+
+@use '../tokens/colors' as *;
+
+// 主色渐变
+@mixin gradient-primary {
+  background: $gradient-primary;
+  background-size: 200% 100%;
+}
+
+// 强调色渐变
+@mixin gradient-accent {
+  background: $gradient-accent;
+  background-size: 200% 100%;
+}
+
+// 彩虹渐变
+@mixin gradient-rainbow {
+  background: $gradient-rainbow;
+  background-size: 200% 100%;
+}
+
+// 极光渐变
+@mixin gradient-aurora {
+  background: $gradient-aurora;
+  background-size: 200% 200%;
+}
+
+// 渐变文字
+@mixin gradient-text($gradient: $gradient-primary) {
+  background: $gradient;
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// 渐变文字（主色）
+@mixin gradient-text-primary {
+  @include gradient-text($gradient-primary);
+}
+
+// 渐变文字（彩虹）
+@mixin gradient-text-rainbow {
+  @include gradient-text($gradient-rainbow);
+}
+
+// 渐变边框
+@mixin gradient-border($width: 1px, $gradient: $gradient-primary) {
+  position: relative;
+  border: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: $width;
+    background: $gradient;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+}
+
+// 动态渐变（移动效果）
+@mixin gradient-animated($gradient: $gradient-primary, $duration: 3s) {
+  background: $gradient;
+  background-size: 200% 100%;
+  animation: gradient-shift $duration ease infinite;
+}
+
+// 径向渐变
+@mixin radial-gradient($color1, $color2, $center: center) {
+  background: radial-gradient(circle at $center, $color1 0%, $color2 100%);
+}
+
+// 星云渐变（多层）
+@mixin nebula-gradient {
+  background: radial-gradient(
+      ellipse at top left,
+      rgba(66, 165, 245, 0.15) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at bottom right,
+      rgba(92, 107, 192, 0.15) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at center,
+      rgba(77, 208, 225, 0.1) 0%,
+      transparent 70%
+    ),
+    $bg-base;
+}
+
+// 网格渐变（数据流效果）
+@mixin grid-pattern($color: rgba(100, 180, 255, 0.12), $size: 40px) {
+  background: repeating-linear-gradient(
+      0deg,
+      $color 0px,
+      $color 1px,
+      transparent 1px,
+      transparent $size
+    ),
+    repeating-linear-gradient(
+      90deg,
+      $color 0px,
+      $color 1px,
+      transparent 1px,
+      transparent $size
+    );
+}
